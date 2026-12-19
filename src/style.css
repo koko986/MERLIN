@@ -1,0 +1,212 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  font:
+    15px/1.65 "Segoe UI",
+    "Myanmar Text",
+    sans-serif;
+  color: #112f49;
+  overflow: hidden;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  min-width: 0;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.pet {
+  width: 124px;
+  height: 108px;
+  padding: 4px;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+}
+.pet:active {
+  cursor: grabbing;
+}
+.pet svg {
+  pointer-events: none;
+  filter: drop-shadow(0 4px 3px #08214b40);
+}
+.wizard {
+  animation: float 3s ease-in-out infinite;
+}
+.wizard svg {
+  width: 100%;
+  display: block;
+}
+.wizard .eyes,.wizard .hand,.wizard .mouth,.wizard .staff,.wizard .orbit{transform-box:fill-box;transform-origin:center}
+.wizard .eyes{animation:blink 5s infinite}
+.wizard .twinkle{animation:flash 1.6s alternate infinite}
+.wizard .hand{transition:transform .25s}
+.wizard .staff{transform-origin:40% 75%}
+.listening .hand{transform:translate(4px,-26px) rotate(18deg)}
+.listening .jewel,.working .jewel{filter:drop-shadow(0 0 7px #23ebff)}
+.thinking .orbit{opacity:1;animation:spin 2s linear infinite}
+.speaking .mouth{animation:talk .28s alternate infinite}
+.speaking .hand{animation:wave .7s alternate infinite}
+.working .staff{animation:wave .55s alternate infinite}
+.working .magic{opacity:1;stroke-dasharray:25 12;animation:swirl .65s linear infinite}
+.sleeping .eyes{animation:none;transform:scaleY(.13)}
+.sleeping{filter:brightness(.77);animation-duration:6s}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
+@keyframes flash{to{opacity:.12}}
+@keyframes spin{to{transform:rotateY(360deg)}}
+@keyframes wave{to{transform:translateY(-6px) rotate(-13deg)}}
+@keyframes talk{to{transform:scaleY(.15)}}
+@keyframes swirl{to{stroke-dashoffset:-74}}
+@keyframes float{50%{transform:translateY(-3px) rotate(-2deg)}}
+.pet .wizard{width:100px;margin:auto}
+main {
+  height: 100vh;
+  background: #f5f9fc;
+  border: 1px solid #c5dce9;
+  border-radius: 23px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+header {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  gap: 9px;
+  background: white;
+  border-bottom: 1px solid #deebf2;
+}
+header .wizard {
+  width: 46px;
+}
+strong {
+  letter-spacing: 2px;
+  flex: 1;
+  font-size: 14px;
+}
+header button,
+.composer button {
+  font-size: 21px;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+}
+header button:hover,
+article button:hover {
+  background: #ddf4ff;
+}
+article,
+section {
+  overflow: auto;
+  flex: 1;
+  padding: 18px;
+}
+aside {
+  text-align: center;
+  margin-top: 16px;
+}
+aside svg {
+  width: 122px;
+}
+h2,
+p {
+  margin: 6px 0 12px;
+}
+p,
+small {
+  color: #486578;
+}
+article button {
+  background: white;
+  display: block;
+  border: 1px solid #c5dce9;
+  border-radius: 18px;
+  margin: 9px auto;
+  padding: 7px 16px;
+}
+.user,
+.assistant {
+  width: fit-content;
+  max-width: 90%;
+  padding: 11px 15px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin-bottom: 14px;
+  user-select: text;
+}
+.user {
+  background: #3b419b;
+  color: white;
+  margin-left: auto;
+  border-radius: 18px 18px 4px 18px;
+}
+.assistant {
+  background: white;
+  border: 1px solid #d7e6ee;
+  border-radius: 18px 18px 18px 4px;
+}
+.composer,
+select,
+section input {
+  display: flex;
+  padding: 9px 10px 9px 15px;
+  align-items: center;
+  margin: 14px;
+  background: white;
+  border: 1px solid #bdd6e5;
+  border-radius: 20px;
+}
+.composer:focus-within {
+  border-color: #0879da;
+}
+.composer input {
+  flex: 1;
+  outline: none;
+}
+.composer button,
+.save {
+  background: #3b419b;
+  color: white;
+}
+select,
+section input {
+  margin: 8px 0 20px;
+  width: 100%;
+}
+.save {
+  padding: 6px 18px;
+  border-radius: 14px;
+  margin-bottom: 20px;
+}
+.welcome{font-size:58px;color:#d79330;line-height:1}
+.composer .mic{display:grid;place-items:center;color:#343887;background:#e7e9ff;margin:0 6px;flex:none}
+.composer .mic[title="Finish recording"]{color:white;background:#ce345e}
+.composer button{flex:none}
+.status{display:block;padding:0 18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+article .read{padding:0;border:none;margin:6px 0 0;color:#43569b;font-size:12px}
+.pack{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #d7e2ea;padding:10px 0;font-size:14px}
+.pack:last-child{margin-bottom:15px}
+.pack button{font-weight:600;color:#33378a}
+.pack progress{width:95px}
+.stop,.notice{padding:8px 14px;background:#242c62;color:white;font-size:13px}
+.notice{background:#fff3d9;color:#6b4618}
+input[type=range]{padding:0;accent-color:#343887}
+.handsfree{display:flex;align-items:center;gap:8px;padding:8px 17px;background:#edf1ff;font-size:14px;font-weight:600;cursor:pointer}
+.handsfree input{accent-color:#3347b0;width:17px;height:17px}
+.handsfree small{margin-left:auto;font-weight:400}
+.live{margin:0 14px;padding:9px 14px;max-height:125px;overflow:auto;border-radius:12px;background:#e3edff;overflow-wrap:anywhere}
+.live small{color:#2541a1}
+.wake-dot{position:absolute;right:16px;bottom:9px;width:9px;height:9px;border:2px solid white;background:#1faba0;border-radius:50%}
+.appname{padding:5px 0;border-bottom:1px solid #d7e6ee}
+
+

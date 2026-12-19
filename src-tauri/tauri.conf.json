@@ -1,0 +1,42 @@
+{
+  "productName": "MERLIN",
+  "version": "0.3.0",
+  "identifier": "io.marlin.companion",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:5173",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "MERLIN",
+        "width": 124,
+        "height": 108,
+        "transparent": true,
+        "decorations": false,
+        "shadow": false,
+        "resizable": false,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "visible": false
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; media-src 'self' blob: data:; connect-src ipc: http://ipc.localhost; style-src 'self' 'unsafe-inline'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "windows": { "nsis": { "compression": "zlib" } },
+    "targets": [
+      "nsis"
+    ],
+    "resources": ["bin/app/"],
+    "icon": [
+      "icons/icon.ico",
+      "icons/icon.png"
+    ]
+  }
+}
